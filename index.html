@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080B12" />
+  <title>ЕГЭ по Death Stranding 1 &amp; 2 — КИМ № 06-28 | UCA × Drawbridge</title>
+  <meta name="description" content="Хардкорный экзамен в формате ЕГЭ по вселенной Death Stranding (Director's Cut) и Death Stranding 2: On the Beach. 20 сложных интерактивных заданий, 50 первичных / 100 тестовых баллов." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle chiral strand background canvas -->
+  <canvas id="chiral-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Top HUD Bar -->
+  <header class="hud-bar" id="hud-bar">
+    <div class="hud-left">
+      <button class="brand-btn" id="btn-home" title="На главный экран">
+        <span class="odradek-mini" id="odradek-hud" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28">
+            <g class="od-rotor" transform-origin="18 18">
+              <line x1="18" y1="18" x2="18" y2="3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="18" y1="18" x2="31" y2="11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="18" y1="18" x2="31" y2="25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="18" y1="18" x2="5" y2="11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="18" y1="18" x2="5" y2="25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="18" cy="18" r="3.4" fill="currentColor"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">DS 1&amp;2 // ЕГЭ</span>
+          <span class="brand-sub">КИМ №06-28 · ФИПИ × DRAWBRIDGE</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="hud-center" id="hud-exam-meta" hidden>
+      <div class="hud-pill" id="hud-mode-badge">РЕЖИМ ЕГЭ</div>
+      <div class="hud-pill hud-timer" id="hud-timer" title="Оставшееся время экзамена">
+        <span class="pulse-dot"></span>
+        <span id="timer-display">45:00</span>
+      </div>
+      <div class="hud-pill hud-progress" id="hud-progress">0 / 20</div>
+    </div>
+
+    <div class="hud-right">
+      <button class="icon-btn" id="btn-sound" title="Звук сканера Одрадек" aria-pressed="true">
+        <span id="sound-icon">🔊</span>
+      </button>
+      <button class="icon-btn" id="btn-nav-drawer" title="Карта заданий КИМ" hidden>
+        <span>☰</span> <span class="hide-sm">КИМ</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ================= SCREEN 1: LANDING / BRIEFING ================= -->
+    <section class="screen screen-landing" id="screen-landing">
+      <div class="hero-card">
+        <div class="hero-media-split">
+          <div class="hero-img-wrap">
+            <img src="img/ds1_header.jpg" alt="Death Stranding Director's Cut" loading="eager" />
+            <span class="hero-tag tag-ds1">ЧАСТЬ I · UCA / BRIDGES</span>
+          </div>
+          <div class="hero-img-wrap">
+            <img src="img/ds2_header.jpg" alt="Death Stranding 2: On the Beach" loading="eager" />
+            <span class="hero-tag tag-ds2">ЧАСТЬ II · DRAWBRIDGE / APAS</span>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div class="fipi-stamp">
+            <span>ЕДИНЫЙ ГОСУДАРСТВЕННЫЙ ЭКЗАМЕН · 2026</span>
+            <span>УРОВЕНЬ: ТОЛЬКО ХАРДКОР</span>
+          </div>
+
+          <h1 class="hero-title">
+            ЕГЭ по <span class="text-gold">Death Stranding</span> <span class="text-cyan">1 &amp; 2</span>
+          </h1>
+          <p class="hero-lead">
+            Полный экзаменационный вариант по канону <strong>Death Stranding (Director’s Cut)</strong> и
+            <strong>Death Stranding 2: On the Beach</strong>. Никаких банальных вопросов «как зовут главного героя» —
+            только жёсткий лор, физика Q-pid, сюжетные твисты DS2, механики Тварей, даты, визуальная экспертиза кадров
+            и 9 нестандартных форматов заданий.
+          </p>
+
+          <div class="stats-strip">
+            <div class="stat-box">
+              <div class="stat-val">20</div>
+              <div class="stat-lbl">Заданий КИМ<br><small>15 Ч.1 + 5 Ч.2</small></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val text-gold">50 → 100</div>
+              <div class="stat-lbl">Шкала баллов<br><small>первичные → ЕГЭ</small></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val text-cyan">9</div>
+              <div class="stat-lbl">Типов механик<br><small>не только тесты</small></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val text-emerald">45 мин</div>
+              <div class="stat-lbl">Лимит ЕГЭ<br><small>или без таймера</small></div>
+            </div>
+          </div>
+
+          <div class="mechanics-preview">
+            <div class="mech-chip">🖼️ Сравнение кадров</div>
+            <div class="mech-chip">⚛️ Жетоны Q-pid</div>
+            <div class="mech-chip">📡 Одрадек-детектор лжи</div>
+            <div class="mech-chip">⏳ Хронология Drag&amp;Drop</div>
+            <div class="mech-chip">🔢 Числовой бланк</div>
+            <div class="mech-chip">🗺️ Интерактивная SVG-схема</div>
+            <div class="mech-chip">🧩 Банк терминов Cloze</div>
+            <div class="mech-chip">⚖️ Матрица DS1 / DS2</div>
+            <div class="mech-chip">📜 Критерии ФИПИ К1–К4</div>
+          </div>
+
+          <div class="spoiler-warning">
+            <span class="warn-icon">⚠️</span>
+            <div>
+              <strong>ВНИМАНИЕ — ПОЛНЫЕ СПОЙЛЕРЫ DS1 И DS2:</strong>
+              Вариант включает развязки обеих частей (истинная личность Лу/Завтра, Нил Вана, APAS 4000, Красный Самурай, Чарли, судьба Фрэджайл).
+            </div>
+          </div>
+
+          <div class="name-input-row">
+            <label for="porter-name">Позывной курьера для бланка и сертификата (необязательно):</label>
+            <input type="text" id="porter-name" maxlength="32" placeholder="Например: Sam Porter Bridges / Курьер #28" autocomplete="off" />
+          </div>
+
+          <div class="cta-grid">
+            <button class="btn btn-primary btn-lg" id="btn-start-exam">
+              <span class="btn-title">⚡ Начать настоящий ЕГЭ</span>
+              <span class="btn-sub">45 минут · проверка в конце · бланк ФИПИ и сертификат</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="btn-start-practice">
+              <span class="btn-title">🔬 Режим тренировки</span>
+              <span class="btn-sub">без таймера · мгновенная проверка и разбор каждого задания</span>
+            </button>
+          </div>
+
+          <div id="resume-banner" class="resume-banner" hidden>
+            <div>
+              <strong>Найдена незавершённая сессия:</strong>
+              <span id="resume-info"></span>
+            </div>
+            <div class="resume-actions">
+              <button class="btn btn-cyan btn-sm" id="btn-resume">Продолжить</button>
+              <button class="btn btn-ghost btn-sm" id="btn-discard-save">Сбросить</button>
+            </div>
+          </div>
+
+          <div id="best-score-bar" class="best-score-bar" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 2: EXAM WORKSPACE ================= -->
+    <section class="screen screen-exam" id="screen-exam" hidden>
+      <div class="exam-layout">
+        <!-- Sidebar KIM Map -->
+        <aside class="kim-sidebar" id="kim-sidebar">
+          <div class="sidebar-header">
+            <div>
+              <div class="sidebar-kicker">НАВИГАЦИЯ КИМ</div>
+              <div class="sidebar-title">Вариант №06-28</div>
+            </div>
+            <button class="icon-btn close-drawer-btn" id="btn-close-drawer" aria-label="Закрыть панель">✕</button>
+          </div>
+
+          <div class="part-section">
+            <div class="part-label">ЧАСТЬ 1 · БАЗА / ПОВЫШЕННАЯ (1–15)</div>
+            <div class="q-grid" id="q-grid-part1"></div>
+          </div>
+
+          <div class="part-section">
+            <div class="part-label">ЧАСТЬ 2 · ВЫСОКИЙ УРОВЕНЬ (16–20)</div>
+            <div class="q-grid" id="q-grid-part2"></div>
+          </div>
+
+          <div class="legend-list">
+            <span><i class="dot dot-current"></i> Текущее</span>
+            <span><i class="dot dot-answered"></i> Дан ответ</span>
+            <span><i class="dot dot-flagged"></i> Закладка</span>
+          </div>
+
+          <div class="sidebar-footer">
+            <div class="chiral-meter">
+              <div class="chiral-meter-head">
+                <span>ЗАПОЛНЕНИЕ БЛАНКА</span>
+                <span id="sidebar-pct">0%</span>
+              </div>
+              <div class="chiral-bar"><div class="chiral-bar-fill" id="sidebar-bar-fill"></div></div>
+            </div>
+            <button class="btn btn-danger btn-full" id="btn-finish-exam">
+              Завершить и сдать бланк
+            </button>
+          </div>
+        </aside>
+
+        <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+        <!-- Main Question Stage -->
+        <div class="question-stage">
+          <div class="q-card" id="question-container">
+            <!-- Dynamically rendered -->
+          </div>
+
+          <!-- Instant feedback box (Practice Mode) -->
+          <div class="feedback-card" id="practice-feedback" hidden></div>
+
+          <!-- Navigation Controls -->
+          <div class="stage-nav">
+            <button class="btn btn-ghost" id="btn-prev">← Предыдущее</button>
+            <div class="stage-nav-mid">
+              <button class="btn btn-ghost btn-flag" id="btn-flag" title="Отметить для перепроверки">
+                ⚑ <span class="hide-xs">В закладки</span>
+              </button>
+              <button class="btn btn-cyan" id="btn-check-one" hidden>
+                Проверить ответ
+              </button>
+            </div>
+            <button class="btn btn-primary" id="btn-next">Следующее →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 3: RESULTS & BLANK ================= -->
+    <section class="screen screen-results" id="screen-results" hidden>
+      <div class="results-hero">
+        <div class="results-top-row">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 180 180">
+              <circle class="ring-bg" cx="90" cy="90" r="76" />
+              <circle class="ring-fg" id="score-ring-fg" cx="90" cy="90" r="76" stroke-dasharray="477.52" stroke-dashoffset="477.52" />
+            </svg>
+            <div class="score-ring-center">
+              <div class="score-big" id="res-test-score">0</div>
+              <div class="score-of">из 100 ЕГЭ</div>
+            </div>
+          </div>
+
+          <div class="results-summary">
+            <div class="fipi-stamp">
+              <span>ПРОТОКОЛ ПРОВЕРКИ КИМ №06-28</span>
+              <span id="res-verdict-stamp">РАСЧЁТ...</span>
+            </div>
+            <h2 class="res-rank-title" id="res-rank-title">—</h2>
+            <p class="res-rank-desc" id="res-rank-desc">—</p>
+
+            <div class="res-kpi-row">
+              <div class="res-kpi">
+                <span class="res-kpi-lbl">Первичные баллы</span>
+                <strong id="res-primary">0 / 50</strong>
+              </div>
+              <div class="res-kpi">
+                <span class="res-kpi-lbl">Порог (36 ЕГЭ)</span>
+                <strong id="res-pass">—</strong>
+              </div>
+              <div class="res-kpi">
+                <span class="res-kpi-lbl">Затрачено времени</span>
+                <strong id="res-time">—</strong>
+              </div>
+              <div class="res-kpi">
+                <span class="res-kpi-lbl">Полностью верно</span>
+                <strong id="res-perfect">0 / 20</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics breakdown by game / part -->
+        <div class="analytics-grid" id="res-analytics"></div>
+
+        <!-- Action buttons -->
+        <div class="results-actions">
+          <button class="btn btn-primary" id="btn-download-cert">🏆 Скачать сертификат ЕГЭ (PNG)</button>
+          <button class="btn btn-secondary" id="btn-retry">↻ Пройти заново</button>
+          <button class="btn btn-ghost" id="btn-back-home">На главную</button>
+        </div>
+      </div>
+
+      <!-- Official ЕГЭ Answer Sheet (Blank) -->
+      <div class="blank-card">
+        <div class="blank-header">
+          <div>
+            <div class="sidebar-kicker">БЛАНК ОТВЕТОВ №1 И №2 · ДЕТАЛЬНЫЙ ПРОТОКОЛ</div>
+            <h3>Разбор каждого задания с каноническими пояснениями</h3>
+          </div>
+          <div class="filter-pills" id="review-filters">
+            <button class="filter-pill active" data-filter="all">Все (20)</button>
+            <button class="filter-pill" data-filter="wrong">С ошибками</button>
+            <button class="filter-pill" data-filter="perfect">Максимальный балл</button>
+          </div>
+        </div>
+
+        <div class="blank-matrix" id="blank-matrix"></div>
+        <div class="review-list" id="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Confirm Finish Modal -->
+  <div class="modal-overlay" id="confirm-modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="sidebar-kicker text-gold">ПОДТВЕРЖДЕНИЕ СДАЧИ БЛАНКА</div>
+      <h3 id="modal-title">Завершить экзамен сейчас?</h3>
+      <p id="modal-body"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-cancel">Вернуться к заданиям</button>
+        <button class="btn btn-primary" id="modal-confirm">Сдать бланк и узнать баллы</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Canvas for Certificate Generation -->
+  <canvas id="cert-canvas" width="1200" height="760" hidden></canvas>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
